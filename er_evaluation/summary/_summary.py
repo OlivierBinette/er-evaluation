@@ -217,7 +217,7 @@ def cluster_hill_number(membership, alpha=1):
         >>> cluster_hill_number(membership, alpha=1)
         2.82842712474619
 
-        >>> cluster_hill_number(membership, alpha=np.Inf)
+        >>> cluster_hill_number(membership, alpha=np.inf)
         2.0
     """
     membership = MembershipVector(membership)
@@ -230,7 +230,7 @@ def cluster_hill_number(membership, alpha=1):
         return len(probs)
     if alpha == 1:
         return np.exp(-np.sum(probs * np.log(probs)))
-    if alpha == np.Inf:
+    if alpha == np.inf:
         return 1 / np.max(probs)
     else:
         return np.sum(probs**alpha) ** (1 / (1 - alpha))
